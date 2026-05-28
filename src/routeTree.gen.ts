@@ -13,7 +13,8 @@ import { Route as ImageHandleRouteImport } from './routes/image-handle'
 import { Route as FormikRouteImport } from './routes/formik'
 import { Route as FormRouteImport } from './routes/form'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as WorkersIndexRouteImport } from './routes/workers/index'
+import { Route as FormsIPValidatorRouteImport } from './routes/_forms/IPValidator'
+import { Route as FormsDynamicFormDemoRouteImport } from './routes/_forms/DynamicFormDemo'
 
 const ImageHandleRoute = ImageHandleRouteImport.update({
   id: '/image-handle',
@@ -35,9 +36,14 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WorkersIndexRoute = WorkersIndexRouteImport.update({
-  id: '/workers/',
-  path: '/workers/',
+const FormsIPValidatorRoute = FormsIPValidatorRouteImport.update({
+  id: '/_forms/IPValidator',
+  path: '/IPValidator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FormsDynamicFormDemoRoute = FormsDynamicFormDemoRouteImport.update({
+  id: '/_forms/DynamicFormDemo',
+  path: '/DynamicFormDemo',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -46,14 +52,16 @@ export interface FileRoutesByFullPath {
   '/form': typeof FormRoute
   '/formik': typeof FormikRoute
   '/image-handle': typeof ImageHandleRoute
-  '/workers/': typeof WorkersIndexRoute
+  '/DynamicFormDemo': typeof FormsDynamicFormDemoRoute
+  '/IPValidator': typeof FormsIPValidatorRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/form': typeof FormRoute
   '/formik': typeof FormikRoute
   '/image-handle': typeof ImageHandleRoute
-  '/workers': typeof WorkersIndexRoute
+  '/DynamicFormDemo': typeof FormsDynamicFormDemoRoute
+  '/IPValidator': typeof FormsIPValidatorRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -61,14 +69,34 @@ export interface FileRoutesById {
   '/form': typeof FormRoute
   '/formik': typeof FormikRoute
   '/image-handle': typeof ImageHandleRoute
-  '/workers/': typeof WorkersIndexRoute
+  '/_forms/DynamicFormDemo': typeof FormsDynamicFormDemoRoute
+  '/_forms/IPValidator': typeof FormsIPValidatorRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/form' | '/formik' | '/image-handle' | '/workers/'
+  fullPaths:
+    | '/'
+    | '/form'
+    | '/formik'
+    | '/image-handle'
+    | '/DynamicFormDemo'
+    | '/IPValidator'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/form' | '/formik' | '/image-handle' | '/workers'
-  id: '__root__' | '/' | '/form' | '/formik' | '/image-handle' | '/workers/'
+  to:
+    | '/'
+    | '/form'
+    | '/formik'
+    | '/image-handle'
+    | '/DynamicFormDemo'
+    | '/IPValidator'
+  id:
+    | '__root__'
+    | '/'
+    | '/form'
+    | '/formik'
+    | '/image-handle'
+    | '/_forms/DynamicFormDemo'
+    | '/_forms/IPValidator'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -76,7 +104,8 @@ export interface RootRouteChildren {
   FormRoute: typeof FormRoute
   FormikRoute: typeof FormikRoute
   ImageHandleRoute: typeof ImageHandleRoute
-  WorkersIndexRoute: typeof WorkersIndexRoute
+  FormsDynamicFormDemoRoute: typeof FormsDynamicFormDemoRoute
+  FormsIPValidatorRoute: typeof FormsIPValidatorRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -109,11 +138,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/workers/': {
-      id: '/workers/'
-      path: '/workers'
-      fullPath: '/workers/'
-      preLoaderRoute: typeof WorkersIndexRouteImport
+    '/_forms/IPValidator': {
+      id: '/_forms/IPValidator'
+      path: '/IPValidator'
+      fullPath: '/IPValidator'
+      preLoaderRoute: typeof FormsIPValidatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_forms/DynamicFormDemo': {
+      id: '/_forms/DynamicFormDemo'
+      path: '/DynamicFormDemo'
+      fullPath: '/DynamicFormDemo'
+      preLoaderRoute: typeof FormsDynamicFormDemoRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -124,7 +160,8 @@ const rootRouteChildren: RootRouteChildren = {
   FormRoute: FormRoute,
   FormikRoute: FormikRoute,
   ImageHandleRoute: ImageHandleRoute,
-  WorkersIndexRoute: WorkersIndexRoute,
+  FormsDynamicFormDemoRoute: FormsDynamicFormDemoRoute,
+  FormsIPValidatorRoute: FormsIPValidatorRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
